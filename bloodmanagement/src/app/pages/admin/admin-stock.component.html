@@ -1,0 +1,38 @@
+<div class="card shadow-sm border-0" style="max-width: 480px;">
+  <div class="card-body">
+    <h3 class="h5 mb-3">Blood Stock Management</h3>
+
+    @if (message()) { <div class="alert alert-success py-2">{{ message() }}</div> }
+    @if (error()) { <div class="alert alert-danger py-2">{{ error() }}</div> }
+
+    <form [formGroup]="stockForm" (ngSubmit)="saveStock()" class="d-grid gap-3">
+      <div>
+        <label class="form-label fw-semibold">Blood Group</label>
+        <select class="form-select" formControlName="bloodGroup">
+          <option value="">Select blood group</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+        </select>
+        @if (stockForm.controls.bloodGroup.invalid && stockForm.controls.bloodGroup.touched) {
+          <div class="text-danger small mt-1">Blood group is required.</div>
+        }
+      </div>
+      <div>
+        <label class="form-label fw-semibold">Units to Add</label>
+        <input class="form-control" type="number" formControlName="unitsAvailable" min="1" />
+        @if (stockForm.controls.unitsAvailable.invalid && stockForm.controls.unitsAvailable.touched) {
+          <div class="text-danger small mt-1">Enter at least 1 unit.</div>
+        }
+      </div>
+      <button type="submit" class="btn btn-danger" [disabled]="busy()">
+        {{ busy() ? 'Saving...' : 'Add / Update Stock' }}
+      </button>
+    </form>
+  </div>
+</div>

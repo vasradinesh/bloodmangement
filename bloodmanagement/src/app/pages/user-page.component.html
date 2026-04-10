@@ -1,0 +1,184 @@
+<section class="container py-4">
+  <div class="row g-3 mb-3">
+    <div class="col-12">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h2 class="h4 mb-1">User Operations</h2>
+          <p class="text-muted mb-0">Search donors and view hospitals.</p>
+        </div>
+      </div>
+    </div>
+
+    @if (message()) {
+      <div class="col-12"><div class="alert alert-success mb-0">{{ message() }}</div></div>
+    }
+    @if (error()) {
+      <div class="col-12"><div class="alert alert-danger mb-0">{{ error() }}</div></div>
+    }
+
+    <!-- Search by Blood Group -->
+    <div class="col-12 col-lg-6">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h3 class="h5">Search by Blood Group</h3>
+          <form [formGroup]="bloodSearchForm" (ngSubmit)="searchByBloodGroup(0)" class="d-grid gap-2 mb-3">
+            <input class="form-control" type="text" formControlName="bloodGroup" placeholder="A+, O-, AB+" />
+            <button class="btn btn-danger" [disabled]="busy()" type="submit">Search</button>
+          </form>
+
+          @if (bloodPage()) {
+            <div class="table-responsive">
+              <table class="table table-sm table-hover mb-2">
+                <thead class="table-light">
+                  <tr><th>Blood Group</th><th>City</th><th>Gender</th><th>Age</th><th>Available</th></tr>
+                </thead>
+                <tbody>
+                  @for (d of bloodPage()!.content; track d.id ?? d.city) {
+                    <tr>
+                      <td><span class="badge bg-danger">{{ d.bloodGroup }}</span></td>
+                      <td>{{ d.city }}</td>
+                      <td>{{ d.gender }}</td>
+                      <td>{{ d.age }}</td>
+                      <td><span class="badge" [class.bg-success]="d.available === 'yes'" [class.bg-secondary]="d.available !== 'yes'">{{ d.available }}</span></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <small class="text-muted">{{ bloodPage()!.totalElements }} results · Page {{ bloodCurrentPage() + 1 }}/{{ bloodPage()!.totalPages }}</small>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-outline-secondary" (click)="searchByBloodGroup(bloodCurrentPage() - 1)" [disabled]="bloodCurrentPage() === 0 || busy()">‹</button>
+                <button class="btn btn-sm btn-outline-secondary" (click)="searchByBloodGroup(bloodCurrentPage() + 1)" [disabled]="bloodPage()!.last || busy()">›</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Search by City -->
+    <div class="col-12 col-lg-6">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h3 class="h5">Search by City</h3>
+          <form [formGroup]="citySearchForm" (ngSubmit)="searchByCity(0)" class="d-grid gap-2 mb-3">
+            <input class="form-control" type="text" formControlName="city" placeholder="Jamnagar" />
+            <button class="btn btn-primary" [disabled]="busy()" type="submit">Search</button>
+          </form>
+
+          @if (cityPage()) {
+            <div class="table-responsive">
+              <table class="table table-sm table-hover mb-2">
+                <thead class="table-light">
+                  <tr><th>City</th><th>Blood Group</th><th>Age</th><th>Available</th></tr>
+                </thead>
+                <tbody>
+                  @for (d of cityPage()!.content; track d.id ?? d.city) {
+                    <tr>
+                      <td><strong>{{ d.city }}</strong></td>
+                      <td><span class="badge bg-danger">{{ d.bloodGroup }}</span></td>
+                      <td>{{ d.age }}</td>
+                      <td><span class="badge" [class.bg-success]="d.available === 'yes'" [class.bg-secondary]="d.available !== 'yes'">{{ d.available }}</span></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <small class="text-muted">{{ cityPage()!.totalElements }} results · Page {{ cityCurrentPage() + 1 }}/{{ cityPage()!.totalPages }}</small>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-outline-secondary" (click)="searchByCity(cityCurrentPage() - 1)" [disabled]="cityCurrentPage() === 0 || busy()">‹</button>
+                <button class="btn btn-sm btn-outline-secondary" (click)="searchByCity(cityCurrentPage() + 1)" [disabled]="cityPage()!.last || busy()">›</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- All Donors -->
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="h6 mb-0">All Donors</h3>
+            <button class="btn btn-sm btn-outline-primary" type="button" (click)="loadAllDonors(0)" [disabled]="busy()">Load</button>
+          </div>
+
+          @if (!donorsPage()) {
+            <p class="text-muted mb-0">Click "Load" to see all donors.</p>
+          }
+
+          @if (donorsPage()) {
+            <div class="table-responsive">
+              <table class="table table-sm table-hover mb-2">
+                <thead class="table-light">
+                  <tr><th>Blood Group</th><th>City</th><th>Available</th></tr>
+                </thead>
+                <tbody>
+                  @for (d of donorsPage()!.content; track d.id ?? d.city) {
+                    <tr>
+                      <td><span class="badge bg-danger">{{ d.bloodGroup }}</span></td>
+                      <td>{{ d.city }}</td>
+                      <td><span class="badge" [class.bg-success]="d.available === 'yes'" [class.bg-secondary]="d.available !== 'yes'">{{ d.available }}</span></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <small class="text-muted">{{ donorsPage()!.totalElements }} total · Page {{ donorsCurrentPage() + 1 }}/{{ donorsPage()!.totalPages }}</small>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-outline-secondary" (click)="loadAllDonors(donorsCurrentPage() - 1)" [disabled]="donorsCurrentPage() === 0 || busy()">‹</button>
+                <button class="btn btn-sm btn-outline-secondary" (click)="loadAllDonors(donorsCurrentPage() + 1)" [disabled]="donorsPage()!.last || busy()">›</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Hospitals -->
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="h6 mb-0">Hospitals</h3>
+            <button class="btn btn-sm btn-outline-secondary" type="button" (click)="loadHospitals(0)" [disabled]="busy()">Load</button>
+          </div>
+
+          @if (!hospitalsPage()) {
+            <p class="text-muted mb-0">Click "Load" to see hospitals.</p>
+          }
+
+          @if (hospitalsPage()) {
+            <div class="table-responsive">
+              <table class="table table-sm table-hover mb-2">
+                <thead class="table-light">
+                  <tr><th>Hospital</th><th>Address</th><th>Contact</th></tr>
+                </thead>
+                <tbody>
+                  @for (h of hospitalsPage()!.content; track h.id ?? h.hospitalName) {
+                    <tr>
+                      <td><strong>{{ h.hospitalName }}</strong></td>
+                      <td>{{ h.address }}</td>
+                      <td>{{ h.contactNumber }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <small class="text-muted">{{ hospitalsPage()!.totalElements }} total · Page {{ hospitalsCurrentPage() + 1 }}/{{ hospitalsPage()!.totalPages }}</small>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-outline-secondary" (click)="loadHospitals(hospitalsCurrentPage() - 1)" [disabled]="hospitalsCurrentPage() === 0 || busy()">‹</button>
+                <button class="btn btn-sm btn-outline-secondary" (click)="loadHospitals(hospitalsCurrentPage() + 1)" [disabled]="hospitalsPage()!.last || busy()">›</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

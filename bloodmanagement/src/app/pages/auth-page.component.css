@@ -1,0 +1,262 @@
+:host {
+  display: block;
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.hero-panel,
+.auth-panel,
+.mini-card {
+  border: 1px solid rgba(27, 36, 48, 0.08);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 50px rgba(27, 36, 48, 0.08);
+}
+
+.hero-panel {
+  border-radius: 2rem;
+  padding: clamp(1.25rem, 2vw, 2rem);
+}
+
+.section-tag {
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #9b102c;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.hero-panel h2 {
+  margin: 0;
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: clamp(2rem, 3vw, 3.2rem);
+  line-height: 1.05;
+  color: #17202b;
+}
+
+.hero-copy {
+  margin: 1rem 0 0;
+  max-width: 58ch;
+  color: #4b5b6b;
+  line-height: 1.7;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.feature-grid article {
+  border-radius: 1.4rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(155, 16, 44, 0.08), rgba(10, 88, 117, 0.05));
+}
+
+.feature-grid strong,
+.mini-card h3 {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #182231;
+}
+
+.feature-grid span {
+  color: #526273;
+  line-height: 1.5;
+}
+
+.auth-panel {
+  border-radius: 2rem;
+  padding: 1rem;
+}
+
+.tab-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tab-button,
+.action-button,
+.secondary-button {
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 0.9rem 1rem;
+  background: rgba(27, 36, 48, 0.06);
+  color: #243140;
+}
+
+.tab-button.active {
+  background: linear-gradient(135deg, #9b102c, #d31f4d);
+  color: #fff;
+}
+
+.status {
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.status.success {
+  background: rgba(21, 120, 82, 0.1);
+  color: #0f6a45;
+}
+
+.status.error {
+  background: rgba(155, 16, 44, 0.1);
+  color: #9b102c;
+}
+
+.status.warning {
+  background: rgba(255, 160, 0, 0.12);
+  color: #7a4f00;
+  border: 1px solid rgba(255, 160, 0, 0.3);
+}
+
+.status.locked {
+  background: rgba(155, 16, 44, 0.08);
+  color: #6b0f1f;
+  border: 1px solid rgba(155, 16, 44, 0.25);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.warning-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.warning-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.lock-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.warning-row strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.warning-row p {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* Attempt dots */
+.attempt-dots {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: rgba(255, 160, 0, 0.6);
+  transition: background 200ms;
+}
+
+.dot.used {
+  background: rgba(155, 16, 44, 0.7);
+}
+
+/* Countdown */
+.countdown-display {
+  font-size: 2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: #9b102c;
+  font-family: "Georgia", serif;
+}
+
+.card-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  color: #334152;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(27, 36, 48, 0.12);
+  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid rgba(155, 16, 44, 0.28);
+  outline-offset: 2px;
+}
+
+.action-button,
+.secondary-button {
+  padding: 0.92rem 1.15rem;
+}
+
+.action-button {
+  background: linear-gradient(135deg, #1c4f6e, #0a5875);
+  color: #fff;
+}
+
+.secondary-button {
+  background: rgba(27, 36, 48, 0.08);
+  color: #22303f;
+}
+
+.forgot-link {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #526273;
+}
+
+.forgot-link a {
+  color: #9b102c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.forgot-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1100px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,64 @@
+<section class="container py-4">
+  <div class="row g-3">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm bg-white">
+        <div class="card-body">
+          <h2 class="h4 mb-1">Welcome to Blood Management System</h2>
+          <p class="text-muted mb-0">Signed in as {{ email() || 'unknown' }} · Role {{ roleLabel() }}</p>
+        </div>
+      </div>
+    </div>
+
+    @if (isUser()) {
+      <div class="col-12 col-md-6 col-xl-3">
+        <a class="text-decoration-none" routerLink="/user">
+          <div class="card h-100 border-0 shadow-sm card-link">
+            <div class="card-body">
+              <h3 class="h5">User Operations</h3>
+              <p class="text-muted mb-0">Search blood groups, donors, and hospitals.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    }
+
+    @if (isDonor()) {
+      <div class="col-12 col-md-6 col-xl-3">
+        <a class="text-decoration-none" routerLink="/donor">
+          <div class="card h-100 border-0 shadow-sm card-link">
+            <div class="card-body">
+              <h3 class="h5">Donor Operations</h3>
+              <p class="text-muted mb-0">Manage donor profile and donation history.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    }
+
+    @if (isHospital()) {
+      <div class="col-12 col-md-6 col-xl-3">
+        <a class="text-decoration-none" routerLink="/hospital">
+          <div class="card h-100 border-0 shadow-sm card-link">
+            <div class="card-body">
+              <h3 class="h5">Hospital Operations</h3>
+              <p class="text-muted mb-0">Save hospital and create blood requests.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    }
+
+    @if (isAdmin()) {
+      <div class="col-12 col-md-6 col-xl-3">
+        <a class="text-decoration-none" routerLink="/admin">
+          <div class="card h-100 border-0 shadow-sm card-link">
+            <div class="card-body">
+              <h3 class="h5">Admin Operations</h3>
+              <p class="text-muted mb-0">User approvals, stock management, and reports.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    }
+  </div>
+</section>

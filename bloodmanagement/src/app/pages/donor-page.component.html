@@ -1,0 +1,231 @@
+<section class="container py-4">
+  <div class="row g-3">
+
+    <!-- Header -->
+    <div class="col-12">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h2 class="h4 mb-1">Donor Dashboard</h2>
+          <p class="text-muted mb-0">Your donor profile and donation history.</p>
+        </div>
+      </div>
+    </div>
+
+    @if (message()) {
+      <div class="col-12"><div class="alert alert-success py-2 mb-0">{{ message() }}</div></div>
+    }
+    @if (error()) {
+      <div class="col-12"><div class="alert alert-danger py-2 mb-0">{{ error() }}</div></div>
+    }
+
+    <!-- Donor Profile Card -->
+    <div class="col-12 col-lg-7">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+
+          @if (profileLoading()) {
+            <p class="text-muted">Loading profile...</p>
+          }
+
+          @if (!profileLoading() && !profile() && !editMode()) {
+            <div class="empty-profile">
+              <div class="empty-icon" aria-hidden="true">🩸</div>
+              <h3 class="h5">No donor profile yet</h3>
+              <p class="text-muted">Set up your donor profile to start donating blood.</p>
+              <button class="btn btn-danger" (click)="editMode.set(true)">Create Profile</button>
+            </div>
+          }
+
+          @if (!profileLoading() && profile() && !editMode()) {
+            <div class="profile-view">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h3 class="h5 mb-0">My Donor Profile</h3>
+                <button class="btn btn-sm btn-outline-primary" (click)="editMode.set(true)">Edit</button>
+              </div>
+              <div class="profile-grid">
+                <div class="profile-item">
+                  <span class="label">Blood Group</span>
+                  <span class="value blood-badge">{{ profile()!.bloodGroup }}</span>
+                </div>
+                <div class="profile-item">
+                  <span class="label">Age</span>
+                  <span class="value">{{ profile()!.age }}</span>
+                </div>
+                <div class="profile-item">
+                  <span class="label">Gender</span>
+                  <span class="value">{{ profile()!.gender }}</span>
+                </div>
+                <div class="profile-item">
+                  <span class="label">City</span>
+                  <span class="value">{{ profile()!.city }}</span>
+                </div>
+                <div class="profile-item">
+                  <span class="label">Available</span>
+                  <span class="value">
+                    <span class="badge" [class.bg-success]="profile()!.available === 'yes'" [class.bg-secondary]="profile()!.available !== 'yes'">
+                      {{ profile()!.available === 'yes' ? 'Available' : 'Not Available' }}
+                    </span>
+                  </span>
+                </div>
+                <div class="profile-item">
+                  <span class="label">Name</span>
+                  <span class="value">{{ profile()!.user?.name ?? '—' }}</span>
+                </div>
+                <div class="profile-item">
+                  <span class="label">Email</span>
+                  <span class="value">{{ profile()!.user?.email ?? '—' }}</span>
+                </div>
+                <div class="profile-item">
+                  <span class="label">Phone</span>
+                  <span class="value">{{ profile()!.user?.phone ?? '—' }}</span>
+                </div>
+              </div>
+            </div>
+          }
+
+          @if (editMode()) {
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h5 mb-0">{{ profile() ? 'Update Profile' : 'Create Profile' }}</h3>
+                @if (profile()) {
+                  <button class="btn btn-sm btn-outline-secondary" (click)="editMode.set(false)">Cancel</button>
+                }
+              </div>
+              <form [formGroup]="donorForm" (ngSubmit)="saveProfile()" class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Blood Group</label>
+                  <select class="form-select" formControlName="bloodGroup">
+                    <option value="">Select</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                  </select>
+                  @if (donorForm.controls.bloodGroup.invalid && donorForm.controls.bloodGroup.touched) {
+                    <div class="text-danger small mt-1">Select a valid blood group.</div>
+                  }
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Age</label>
+                  <input class="form-control" type="number" formControlName="age" min="18" max="50" />
+                  @if (donorForm.controls.age.invalid && donorForm.controls.age.touched) {
+                    <div class="text-danger small mt-1">Age must be 18–50.</div>
+                  }
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Gender</label>
+                  <select class="form-select" formControlName="gender">
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">City</label>
+                  <input class="form-control" formControlName="city" placeholder="Your city" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Available to Donate</label>
+                  <select class="form-select" formControlName="available">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-danger" [disabled]="busy()">
+                    {{ busy() ? 'Saving...' : (profile() ? 'Update Profile' : 'Save Profile') }}
+                  </button>
+                </div>
+              </form>
+            </div>
+          }
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Donate Blood -->
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h3 class="h5 mb-3">Donate Blood</h3>
+
+          @if (!profile()) {
+            <p class="text-muted small">Create your donor profile first before donating.</p>
+          } @else {
+            <p class="text-muted small mb-3">
+              Donating as <strong>{{ profile()!.user?.name }}</strong> · Blood group <span class="badge bg-danger">{{ profile()!.bloodGroup }}</span>
+            </p>
+            <form [formGroup]="donateForm" (ngSubmit)="donateBlood()" class="d-grid gap-3">
+              <div>
+                <label class="form-label fw-semibold">Quantity (units)</label>
+                <input class="form-control" type="number" formControlName="quantity" min="1" />
+                @if (donateForm.controls.quantity.invalid && donateForm.controls.quantity.touched) {
+                  <div class="text-danger small mt-1">Enter at least 1 unit.</div>
+                }
+              </div>
+              <button type="submit" class="btn btn-danger" [disabled]="busy()">
+                {{ busy() ? 'Submitting...' : 'Submit Donation' }}
+              </button>
+            </form>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Donation History -->
+    <div class="col-12">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="h5 mb-0">Donation History</h3>
+            <button class="btn btn-sm btn-outline-primary" (click)="loadHistory()" [disabled]="historyLoading()">Refresh</button>
+          </div>
+
+          @if (historyLoading()) {
+            <p class="text-muted">Loading history...</p>
+          }
+
+          @if (!historyLoading() && !donorHistory().length) {
+            <p class="text-muted">No donations recorded yet.</p>
+          }
+
+          @if (donorHistory().length) {
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>#</th>
+                    <th>Date</th>
+                    <th>Quantity (units)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (d of donorHistory(); track d.id; let i = $index) {
+                    <tr>
+                      <td class="text-muted small">{{ i + 1 }}</td>
+                      <td>{{ d.donationDate ? (d.donationDate | slice:0:10) : '—' }}</td>
+                      <td>{{ d.quantity }}</td>
+                      <td>
+                        <span class="badge" [class.bg-success]="d.remarks === 'approved'" [class.bg-warning]="d.remarks !== 'approved'">
+                          {{ d.remarks === 'approved' ? 'Approved' : 'Pending Review' }}
+                        </span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

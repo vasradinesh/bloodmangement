@@ -1,0 +1,61 @@
+<section class="container py-4">
+  <div class="row g-3">
+    <div class="col-12"><div class="card shadow-sm border-0"><div class="card-body">
+      <h2 class="h4 mb-1">Hospital Operations</h2>
+      <p class="text-muted mb-0">Save hospital and request blood.</p>
+    </div></div></div>
+
+    @if (message()) {
+      <div class="col-12"><div class="alert alert-success mb-0">{{ message() }}</div></div>
+    }
+    @if (error()) {
+      <div class="col-12"><div class="alert alert-danger mb-0">{{ error() }}</div></div>
+    }
+
+    <div class="col-12 col-xl-8">
+      <div class="card shadow-sm border-0 h-100"><div class="card-body">
+        <h3 class="h5">Save Hospital</h3>
+        <form [formGroup]="hospitalForm" (ngSubmit)="saveHospital()" class="row g-2">
+          <div class="col-md-6"><input class="form-control" placeholder="Hospital name" formControlName="hospitalName" /></div>
+          <div class="col-md-6"><input class="form-control" placeholder="Address" formControlName="address" /></div>
+          <div class="col-md-6"><input class="form-control" placeholder="Contact number" formControlName="contactNumber" /></div>
+          <div class="col-md-6"><input class="form-control" placeholder="License number" formControlName="licenseNumber" /></div>
+
+          <div class="col-12 mt-2"><h4 class="h6 text-muted">Linked User</h4></div>
+          <div class="col-md-6"><input class="form-control" placeholder="User ID" type="number" formControlName="userId" /></div>
+          <div class="col-md-6"><input class="form-control" placeholder="Name" formControlName="userName" /></div>
+          <div class="col-md-6"><input class="form-control" placeholder="Email" formControlName="userEmail" /></div>
+          <div class="col-md-6"><input class="form-control" placeholder="Password (optional)" formControlName="userPassword" /></div>
+          <div class="col-md-6"><input class="form-control" placeholder="Role" formControlName="userRole" /></div>
+          <div class="col-md-6"><input class="form-control" placeholder="Phone" formControlName="userPhone" /></div>
+          <div class="col-md-6"><input class="form-control" placeholder="Status" formControlName="userStatus" /></div>
+          <div class="col-12"><button class="btn btn-danger" [disabled]="busy()" type="submit">Save Hospital</button></div>
+        </form>
+      </div></div>
+    </div>
+
+    <div class="col-12 col-xl-4">
+      <div class="card shadow-sm border-0 mb-3"><div class="card-body">
+        <h3 class="h6">Create Blood Request</h3>
+        <form [formGroup]="requestForm" (ngSubmit)="createRequest()" class="d-grid gap-2">
+          <input class="form-control" type="number" placeholder="Hospital ID" formControlName="hospitalId" />
+          <input class="form-control" placeholder="Blood Group" formControlName="bloodGroup" />
+          <input class="form-control" type="number" placeholder="Quantity" formControlName="quantity" />
+          <button class="btn btn-primary" [disabled]="busy()" type="submit">Submit Request</button>
+        </form>
+      </div></div>
+
+      <div class="card shadow-sm border-0"><div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h3 class="h6 mb-0">Request History</h3>
+          <button class="btn btn-sm btn-outline-primary" (click)="loadHistory()">Load</button>
+        </div>
+        @for (r of requestHistory(); track r.id ?? r.requestDate) {
+          <div class="small border rounded p-2 mb-2 bg-light">
+            {{ r.bloodGroup }} · {{ r.quantity }} units · {{ r.status }}
+          </div>
+        }
+      </div></div>
+    </div>
+  </div>
+</section>

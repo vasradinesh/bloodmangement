@@ -1,0 +1,60 @@
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="h5 mb-0">Donation Approvals</h3>
+      <button class="btn btn-sm btn-outline-primary" (click)="load()" [disabled]="busy()">Refresh</button>
+    </div>
+
+    @if (message()) { <div class="alert alert-success py-2">{{ message() }}</div> }
+    @if (error()) { <div class="alert alert-danger py-2">{{ error() }}</div> }
+
+    @if (busy() && !donations().length) {
+      <p class="text-muted">Loading...</p>
+    }
+
+    @if (!busy() && !donations().length) {
+      <p class="text-muted">No donations found.</p>
+    }
+
+    @if (donations().length) {
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Donor</th>
+              <th>Blood Group</th>
+              <th>Quantity (units)</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (d of donations(); track d.id) {
+              <tr>
+                <td class="text-muted small">{{ d.id }}</td>
+                <td>{{ d.donorDetails?.user?.name ?? '—' }}<br><small class="text-muted">{{ d.donorDetails?.user?.email ?? '' }}</small></td>
+                <td><span class="badge bg-danger">{{ d.donorDetails?.bloodGroup ?? '—' }}</span></td>
+                <td>{{ d.quantity }}</td>
+                <td class="small">{{ d.donationDate ? (d.donationDate | slice:0:10) : '—' }}</td>
+                <td>
+                  <span class="badge" [class.bg-success]="d.remarks === 'approved'" [class.bg-warning]="d.remarks !== 'approved'">
+                    {{ d.remarks === 'approved' ? 'Approved' : 'Pending' }}
+                  </span>
+                </td>
+                <td>
+                  @if (d.remarks !== 'approved') {
+                    <button class="btn btn-sm btn-success" (click)="approve(d.id!)" [disabled]="busy()">Approve</button>
+                  } @else {
+                    <span class="text-muted small">Done</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

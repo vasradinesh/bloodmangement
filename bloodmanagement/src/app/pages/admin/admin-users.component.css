@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1040;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.edit-modal {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 1rem !important;
+  max-height: 90vh;
+  overflow-y: auto;
+}

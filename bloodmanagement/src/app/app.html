@@ -1,0 +1,41 @@
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">BMS</div>
+      <div>
+        <p class="eyebrow">Blood Management System</p>
+        <h1>Care workflows for every role</h1>
+      </div>
+    </div>
+
+    <nav class="topbar-actions" aria-label="Primary">
+      @if (auth.isAuthenticated()) {
+        <span class="session-chip">
+          Signed in as {{ auth.email() || 'guest' }}
+          <strong>{{ roleLabel() }}</strong>
+        </span>
+        @if (auth.hasRole('ROLE_ADMIN')) {
+          <a class="ghost-link" routerLink="/admin">Admin</a>
+        }
+        @if (auth.hasRole('ROLE_DONOR')) {
+          <a class="ghost-link" routerLink="/donor">Donor</a>
+        }
+        @if (auth.hasRole('ROLE_HOSPITAL')) {
+          <a class="ghost-link" routerLink="/hospital">Hospital</a>
+        }
+        @if (auth.hasRole('ROLE_USER')) {
+          <a class="ghost-link" routerLink="/user">User</a>
+        }
+        <a class="ghost-link" routerLink="/dashboard">Overview</a>
+        <button type="button" class="primary-button" (click)="logout()">Sign out</button>
+      } @else {
+        <a class="primary-button" routerLink="/login">Sign in</a>
+        <a class="ghost-link" routerLink="/forgot-password">Forgot password?</a>
+      }
+    </nav>
+  </header>
+
+  <main class="page-frame">
+    <router-outlet />
+  </main>
+</div>

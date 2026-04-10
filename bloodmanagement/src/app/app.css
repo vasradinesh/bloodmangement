@@ -1,0 +1,131 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  color: #1b2430;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at top left, rgba(190, 29, 56, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(10, 88, 117, 0.14), transparent 32%),
+    linear-gradient(180deg, #f7f1eb 0%, #eef3f8 100%);
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem clamp(1rem, 2vw, 2rem);
+  border-bottom: 1px solid rgba(27, 36, 48, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.brand-mark {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #9b102c, #d31f4d);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  box-shadow: 0 12px 24px rgba(155, 16, 44, 0.24);
+}
+
+.eyebrow {
+  margin: 0 0 0.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+  color: #8b4b2a;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  line-height: 1.1;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.session-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: rgba(27, 36, 48, 0.08);
+  color: #203040;
+  font-size: 0.9rem;
+}
+
+.session-chip strong {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.ghost-link,
+.primary-button {
+  border-radius: 999px;
+  padding: 0.82rem 1.15rem;
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-weight: 700;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.ghost-link {
+  color: #203040;
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(27, 36, 48, 0.1);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #9b102c, #d31f4d);
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(155, 16, 44, 0.18);
+}
+
+.ghost-link:hover,
+.primary-button:hover {
+  transform: translateY(-1px);
+}
+
+.page-frame {
+  flex: 1;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .session-chip {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

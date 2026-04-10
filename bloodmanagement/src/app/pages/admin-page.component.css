@@ -1,0 +1,25 @@
+.admin-nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.admin-nav a {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  color: #334152;
+  background: rgba(27, 36, 48, 0.06);
+  transition: background 150ms, color 150ms;
+}
+
+.admin-nav a:hover {
+  background: rgba(27, 36, 48, 0.12);
+}
+
+.admin-nav a.active {
+  background: linear-gradient(135deg, #9b102c, #d31f4d);
+  color: #fff;
+}

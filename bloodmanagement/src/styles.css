@@ -1,0 +1,27 @@
+html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
+	color: #1b2430;
+	background: #f7f1eb;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+a {
+	color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+/* You can add global styles to this file, and also import other style files */
